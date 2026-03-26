@@ -30,7 +30,7 @@ public class SpreadBullet: MonoBehaviour
         }
     }
 
-    public void Update() // 유니티 이벤트 함수
+    public void Update()
     {
         timeAfterSpawn += Time.deltaTime;
         if (timeAfterSpawn > spawnRate)
@@ -39,6 +39,9 @@ public class SpreadBullet: MonoBehaviour
             Spread();
             Destroy(gameObject);
         }
+
+        // 속도 변경 즉시 반영
+        rigidBody.linearVelocity = transform.forward * speed;
     }
     private void Spread()
     {

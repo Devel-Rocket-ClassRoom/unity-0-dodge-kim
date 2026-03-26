@@ -63,29 +63,18 @@ public class PlayerController : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < invincibilityDuration)
         {
-            // 깜빡임: 0.1초 간격으로 투명/불투명 반복
-            SetRendererAlpha(0f);
+            playerRenderer.enabled = false;
             yield return new WaitForSeconds(0.1f);
-            SetRendererAlpha(1f);
+            playerRenderer.enabled = true;
             yield return new WaitForSeconds(0.1f);
             elapsed += 0.2f;
         }
 
-        // 무적 종료 후 완전히 보이게
-        SetRendererAlpha(1f);
+        playerRenderer.enabled = true;
         isInvincible = false;
     }
 
-    private void SetRendererAlpha(float alpha)
-    {
-        if (playerRenderer != null)
-        {
-            Color c = playerRenderer.material.color;
-            c.a = alpha;
-            playerRenderer.material.color = c;
-        }
-    }
-
+ 
     // 속도 일시 증가 아이템용 코루틴
     public IEnumerator SpeedBoostCoroutine(float boostSpeed, float duration)
     {

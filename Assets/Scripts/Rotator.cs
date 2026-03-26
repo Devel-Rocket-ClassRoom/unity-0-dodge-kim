@@ -1,4 +1,3 @@
-using Unity.Mathematics;
 using UnityEngine;
 
 public class Rotator : MonoBehaviour
@@ -13,7 +12,7 @@ public class Rotator : MonoBehaviour
 
     void Update()
     {
-        quaternion turn = quaternion.Euler(0f, rotationSpeed * Time.fixedDeltaTime, 0);
+        Quaternion turn = Quaternion.Euler(0f, rotationSpeed * Time.deltaTime, 0f);
         rb.MoveRotation(rb.rotation * turn);
     }
 }

@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
     public float suviveTime;
     private bool isGameover;
 
-    private float spawnRate = 5f;
+    private float spawnRate = 3f;
     private float timeAfterSpawn;
     private int RandomItem;
 
@@ -74,8 +74,8 @@ public class GameManager : MonoBehaviour
         {
             timeAfterSpawn = 0f;
 
-            float x = Random.Range(-10f, 10f);
-            float z = Random.Range(-10f, 10f);
+            float x = Random.Range(-6f, 6f);
+            float z = Random.Range(-6f, 6f);
             Vector3 spawnPos = new Vector3(x, 1f, z);
 
             RandomItem = Random.Range(1, 4);

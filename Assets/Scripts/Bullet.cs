@@ -23,4 +23,8 @@ public class Bullet : MonoBehaviour
             
         }
     }
+    private void Update()
+    {
+        rigidBody.linearVelocity = transform.forward * speed;
+    }
 }
